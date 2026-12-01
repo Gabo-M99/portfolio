@@ -1,9 +1,9 @@
 # Gabo Moraes · Portfolio
 
-A card-table portfolio. The page opens on a deck seen from above with "Click to Deal". Clicking deals one card per job toward the viewer; drag a card onto the table (or tap it) to open that job.
+A first-person dungeon crawler portfolio in a 4-shade handheld palette, shown on a 16:9 screen behind a CRT filter. Walk the dungeon; each of the 10 chests holds one job. "All works" lists every project as a shortcut, and `#<slug>` links open a job directly.
 
 - `index.html` is the whole site: markup, styles and script in one file.
-- Job content lives in the `JOBS` array inside `index.html` (`jobs.json` is a copy for reference).
+- Job content lives in the `JOBS` array inside `index.html`; the dungeon layout is the `MAP` array.
 - Images load from Framer's CDN (`framerusercontent.com/images/<file>`) and films from Vimeo (`player.vimeo.com/video/<id>`).
 
 Hosted with GitHub Pages from the `main` branch.
