@@ -6,7 +6,7 @@
 <style>
 /* VOICE occasion: a game, quiet and handheld
    IDEA a first-person dungeon crawler on a 4-shade handheld screen; every chest holds one work
-   PICTURE the raycast corridor itself, 192x108 (16:9) pixels scaled up under a CRT glass, with a fog-of-war minimap
+   PICTURE the raycast corridor itself (a shop, a mirror and a chest to find), 192x108 (16:9) pixels scaled up under a CRT glass, with a fog-of-war minimap
    COLOUR from Gabo's title logo: night green #0e1d03, two mid greens, mint #c2f6c7, pink #fb94f4 for chests and calls to action
    TYPE Pixelify Sans for the game voice + Inter Tight for long reading
    LAYOUT one screen: header line, screen, HUD row (status + map), pad; job sheet opens as a window over it */
@@ -44,8 +44,9 @@ button{font:inherit;color:inherit}
 .stat .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .stat .k{color:var(--c2)}
 .loot{display:flex;gap:4px;flex-wrap:wrap}
-.loot i{width:14px;height:12px;border:2px solid var(--c1);display:block}
-.loot i.on{background:var(--pk);border-color:var(--pk)}
+.loot{gap:6px}
+.loot span{border:2px solid var(--c1);color:var(--c2);padding:1px 8px;font-size:14px}
+.loot span.on{background:var(--pk);border-color:var(--pk);color:var(--c0)}
 .keys{color:var(--c2);font-size:13px;font-family:var(--pix)}
 #map{width:160px;height:130px;image-rendering:pixelated;border:3px solid var(--c1);background:var(--c0);display:block}
 .pad{display:grid;grid-template-columns:repeat(3,52px) 1fr 60px 60px;grid-template-rows:44px 44px;gap:6px;align-items:center;font-family:var(--pix)}
@@ -82,6 +83,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:
 .acts a,.acts button{display:inline-block;background:var(--c0);color:var(--c3);text-decoration:none;padding:9px 14px;border:0;cursor:pointer;font-size:16px}
 .acts a.alt,.acts button.alt{background:transparent;color:var(--c0);box-shadow:inset 0 0 0 3px var(--c0)}
 .hint{font-size:13px;color:var(--c1);margin-top:6px}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.shelf{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.shelf button{width:100%;text-align:left;background:transparent;border:0;border-left:4px solid transparent;padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--pix);font-size:18px;color:var(--c0)}
+.shelf button small{color:var(--c1);font-size:14px;white-space:nowrap}
+.shelf button.sel{background:var(--c0);color:var(--c3);border-left-color:var(--pk)}
+.shelf button.sel small{color:var(--pk)}
+.shelf button.sel span::before{content:"▶ ";color:var(--pk)}
+.preview{position:sticky;top:0;display:grid;gap:10px}
+.preview .ph{aspect-ratio:4/3;box-shadow:0 0 0 4px var(--c0),0 0 0 7px var(--pk)}
+.preview .ph img{filter:none;mix-blend-mode:normal}
+.cap{display:grid;gap:2px;margin:6px 0 0!important}
+.cap b{font-family:var(--pix);font-size:24px;line-height:1.1}
+.cap span{font-size:15px;color:var(--c1)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px;align-items:start}
+.about h2{font-size:clamp(26px,4vw,38px)!important;margin-bottom:14px!important}
+.frame{aspect-ratio:3/4;border-radius:50%/50%;overflow:hidden;background:var(--c2);box-shadow:0 0 0 5px var(--c0),0 0 0 11px var(--pk),0 0 0 14px var(--c0);margin:14px;display:grid;place-items:center}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame span{font-family:var(--pix);font-size:96px;font-weight:700;color:var(--c3)}
+.show{font-family:var(--pix);font-size:18px!important;color:var(--pk2)!important;margin:18px 0 6px!important}
+.awards{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.awards button{width:100%;text-align:left;background:transparent;border:3px solid var(--c0);padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-family:var(--pix);font-size:18px;color:var(--c0)}
+.awards button:hover,.awards button:focus-visible{background:var(--c0);color:var(--c3)}
+.awards i{width:16px;height:16px;background:var(--pk);box-shadow:inset -3px -3px 0 var(--pk2);display:block}
+.awards small{font-size:14px;color:var(--c1);white-space:nowrap}
+.awards button:hover small{color:var(--pk)}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .list button{width:100%;text-align:left;background:transparent;border:3px solid var(--c0);padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-family:var(--pix);font-size:17px}
 .list button:hover{background:var(--c2)}
@@ -93,6 +119,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:
   .sheet .grid{grid-template-columns:minmax(0,1fr)}
   .meta{border-left:0;border-top:3px solid var(--c2);padding:12px 0 0}
   .list{grid-template-columns:minmax(0,1fr)}
+  .shop,.about{grid-template-columns:minmax(0,1fr)}
+  .preview{order:-1;top:-16px;background:var(--c3);padding-bottom:8px;z-index:1}
+  .preview .ph{aspect-ratio:16/9}
+  .cap span+span{display:none}
+  .frame{width:55%;margin:14px auto}
+  .awards button{grid-template-columns:auto minmax(0,1fr)}
+  .awards small{grid-column:2}
   .hud{grid-template-columns:minmax(0,1fr) auto}
   #map{width:112px;height:91px}
   .stat{font-size:14px;padding:8px}
@@ -110,6 +143,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:
     <h1>Gabo Moraes <span>· creative art director</span></h1>
     <nav>
       <button id="worksBtn" type="button">All works</button>
+      <button id="aboutBtn" type="button">About</button>
       <a href="https://www.instagram.com/moraesgabo" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/in/moraesgabo/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
@@ -122,15 +156,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:
       <div class="msg" id="msg" hidden></div>
       <div class="crt" aria-hidden="true"></div>
       <button class="title" id="title" type="button">
-        <b>Gabo Moraes, art director. 10 chests hold 10 projects.</b>
+        <b>Gabo Moraes, art director. Find the shop, the mirror and the chest.</b>
         <em id="enter">Press Space to enter</em>
       </button>
     </div>
 
     <section class="hud">
       <div class="stat">
-        <div class="row"><span><span class="k">Facing</span> <b id="face">South</b></span><span><span class="k">Loot</span> <b id="count">0/10</b></span></div>
-        <div class="loot" id="loot" aria-hidden="true"></div>
+        <div class="row"><span><span class="k">Facing</span> <b id="face">South</b></span><span><span class="k">Found</span> <b id="count">0/3</b></span></div>
+        <div class="loot" id="loot"></div>
         <div class="keys">↑↓ or W S walk · ← → or Q E turn · A D step aside · Space open · Esc close</div>
       </div>
       <canvas id="map" width="80" height="65" aria-label="Map of explored rooms"></canvas>
@@ -156,42 +190,59 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:
 {
 const JOBS = [{"slug":"mequiverse","title":"Méquiverse","client":"McDonald's","agency":"Galeria.ag","year":"2023","role":"Creative concept, Design, Art direction","overview":"recent NASA studies confirm: the CBO comeback is one of the hottest topics in the multiverse right now. that's why, when we released its successor, people came from all realities for a piece of it.","about":"the CBO is one of Brazil's favourite McDonald's sandwiches, even sparking a giant online campaign for its return once it went away. we had the opportunity to bring it back with some changes to the original recipe, so we called it an alternate universe's CBO and made a campaign telling the story of how it got here, starting with a TV ad and eventually following up with a full-on comic book run.","team":"Gabo Moraes, Luan Alves, Guzera, Rodrigo Porto, Paladino+Santa Transmedia and Thobias Daneluz","award":"","cover":"FEKkyQ2mcqwkAuUWoMeUhD5aQ4.gif","imgs":["FEKkyQ2mcqwkAuUWoMeUhD5aQ4.gif","ncpj89fnbrXHzuMRvSKggRmxDJE.gif","rDa5erQcK4Z4nXXBOQzEhjvqKFI.gif","PbWXIYt9Ss9qegzcvEgmKgPser8.png","s1ZKtAbZo6fyiLz5KOCD9h8s.jpg","APITv7B43lrSrGQqhtfsAdXAkiE.jpg"],"films":["802156788"]},{"slug":"woofridge","title":"Beer Buddies","client":"Consul","agency":"DM9/DDB","year":"2025","role":"Design, Art direction","overview":"in Brazil, older dogs are 5x times less likely to be adopted than puppies. so, we decided to teach them a new trick to help them out - and sell some beer fridges in the process.","about":"Consul partnered with pet trainer Alexandre Rossi (Dr. Pet) and nonprofit shelters to train senior shelter dogs to fetch beers on command from the Consul Beer Fridge. To drive adoption, a 30% discount on the fridge was offered to anyone adopting an older dog through partner shelters.","team":"Gabo Moraes, Matheus Loretti, Leonardo Rodriguez, Débora Caprioli, Pedro Rosadas e PaPoCo","award":"","cover":"ohmyd2kbhT0zkEMez0bt5vvoBc.gif","imgs":["ohmyd2kbhT0zkEMez0bt5vvoBc.gif","gFdPJrKE2E0IpKxQ6Vexa6P2nhg.gif","AUrjYPM8Ba5WOr3DiJZlBtLTyk.jpg","fX5YfpWwtJKSldtsVGMWqoRnxJs.jpg","e9vkSiI9t4ltPgtXs13Lhf979jM.gif","pFSztLn5Zipc6Y0VvtTUg4Ivok.gif"],"films":["1089894151"]},{"slug":"pssica","title":"Pssica Boats","client":"Netflix","agency":"Euphoria","year":"2024","role":"Creative concept, Art direction","overview":"pssica is a brazillian TV show directed by the legendary Fernando Meirelles and his son, Quico. the show is set in Pará, northern brazil, and shows the dark reality of human trafficking and crime that happens along the rivers and deep into the jungle.","about":"in northern Brazil, it's common for boats to have female names, often displayed with beautiful typography and bright colors. unfortunately, many of these boats also are used to transport women trapped in human trafficking and prostitution along the rivers in Pará. we tapped into this sad coincidence to promote the show and also spark some conversation online.","team":"Gabo Moraes, Pedro Arvati, Pedro Ramos, Ket Sales, Ricardo Alonso, Marcelo Rizério and YUCA","award":"","cover":"JT384eLkVmZy5deGF9J3oal3hI.gif","imgs":["JT384eLkVmZy5deGF9J3oal3hI.gif","mcb4E6gC7YCcdvCxj2pTiVKq6M.gif","MOXXtTRW5hpzOKSFSU6WXlo14.gif","Y9MYbX72YmooiPkbyW2rl0CJZo.gif","eM9dEkXPXrkQW13w6yAJWW6vhI.gif","3AVrhUABmNZDauCmSkNQepqnJw.gif"],"films":["1112909570"]},{"slug":"mclolla","title":"Lolla '24","client":"McDonald's","agency":"Galeria.ag","year":"2024","role":"Creative concept, Design, Art direction","overview":"mcdonald's became the unofficial go-to meal of lollapalooza brasil. a nice, cheap way to replenish your energies between shows, and an almost mandatory stop in your festival line-up.","about":"in partnership with illustrator Jun Ioneda, we created a vibrant and surreal visual identity to represent our brand inside Lollapalooza Brasil 2024. (also, i got to interview one of the greatest artists in Brazil, no biggie.)","team":"Gabo Moraes, Gabriel Braz, Lais Delcelo, Chico Medeiros, Giulio Beloto, Cris Prado, Rodrigo Marangoni and Jun Ioneda","award":"Bronze, Illustration · Brazilian Creative Club 2024","cover":"GVmG5ktu9eK6atOvTeBDB2yFv9s.png","imgs":["GVmG5ktu9eK6atOvTeBDB2yFv9s.png","dgoQtqGxuSvKYf7uzf17tkjQY8c.gif","2uxLpJZB9cmwLwVxSA33PHsiybM.gif","655jebIpqAeEeY4ijxpaEETYxyE.gif","6YXOZ6yBhGApMBFV5qNxFzNuo.gif","xKLwWaWpKDmp5wlwDFDmjfVM7E.png"],"films":[]},{"slug":"nonsense","title":"Defying Logic","client":"McDonald's","agency":"Galeria.ag","year":"2023","role":"Creative concept, Design, Art direction","overview":"it's not always that getting one of those mind-bending briefs turns into a good thing, but this time it did. we got some of the greatest thinkers in history to try and figure out what is going on in this sandwich: spicy? sweet? crispy? in the end, it makes perfect sense.","about":"the McCrispy Chicken Elite was kind of a confusing sandwich. it was sweet, kinda spicy and crunchy. and we couldn't 100% say it was any of those. so, we created this story where scientists, philosophers and artists would try to figure it out. the veredict? it's delicious.","team":"Gabo Moraes, Luan Alves, Carlos Galazzi, Guzera Alves, Rodrigo Porto, Paladino+CZAR and Punch Audio","award":"In-Book, Film/Art Direction · Brazilian Creative Club 2024","cover":"DVn26RJCqlMOLxRbjNMEzIZnp8.gif","imgs":["DVn26RJCqlMOLxRbjNMEzIZnp8.gif","PA5L1Col1rmYNN182EYGzfxEGk.webp","13i9Sz1A0YM9G656bxFfwGho.webp","CHk6JI3rJ14rRZxgqrWC6MoM7c.webp","DkyAqnh7uglD76tNSgbxDjVMyj8.webp","zjXwR4ncujNpaCiJrTyfM5n1DT8.webp"],"films":["875727093"]},{"slug":"mcmeltetel","title":"The Rockstar Meal","client":"McDonald's","agency":"Galeria.ag","year":"2023","role":"Creative concept, Design, Art direction","overview":"for the first edition of The Town, a music festival that's set to be one of the biggest in Brazil, we created a sandwich so good that it should be a star: McMelt The Town.","about":"we created some cool merch for our new rockstar and even did a collab with Marrone (or should i say Post Marrone?) - a true brazillian star - and the crowd went wild!","team":"Gabo Moraes, Luan Alves, Gabriel Braz, Laís Delcelo, Guzera Alves, Rodrigo Porto and recôncavo","award":"","cover":"Zs64ltjSsXoOJQMvCrGOMS54nc.webp","imgs":["Zs64ltjSsXoOJQMvCrGOMS54nc.webp","AePb9E7yG8Stdh3pA37eHiL550Y.webp","OWBJKnFCtPLcZAlCVP7NNfxZOnE.webp","fCr6Plx3HHzHWtJ5EZOl6xAyH4.jpg","ogjO3HJF3MXrzB338TsnLbkMu0.jpg","0S96tY7h1GIapqpwgSrmLxJLTlA.jpg"],"films":["856519851","969178703"]},{"slug":"dancagatinhodanca","title":"Dial \"M\" for Love","client":"McDonald's","agency":"Galeria.ag","year":"2022","role":"Creative concept, Art direction","overview":"they say romance is dead. In brazilian Valentine's Day, we went looking for it way back in the 2000's, and didn't hold back: cheesy pick-up lines, outdated looks, \"Dial LOVE to 48022\", hunky TV hosts and, of course, lots of Méqui.","about":"we invited people to send their best pick-up lines and turned them into content for our WhatsApp channel in collaboration with Rodrigo Faro, one of Brazil's most romantic TV hosts. all while reliving the good old days of SMS dating advice.","team":"Gabo Moraes, Luan Alves, Matheus Franzoni, Guzera Alves and Rodrigo Porto","award":"","cover":"F5foiUMoe1lwaE2xYhFTyDUZFU.webp","imgs":["F5foiUMoe1lwaE2xYhFTyDUZFU.webp","mRQizwPmtO0wPvZseFOcsZLSiI.webp","HmMAzRz0eM9Vf2n1vN59t88BY.webp","qR3GysjMefZeDeTry1kyGy1MHI.webp","ISyusT3mpFJQHaK7JiEtPu5c6c.webp","w0VV7NhLexVU1os2Sgz8Cfbdw.webp"],"films":["724544164"]},{"slug":"inimigosdodetran","title":"Drive-Thru Signs","client":"McDonald's","agency":"Galeria.ag","year":"2022","role":"Creative concept, Design, Art direction","overview":"strange things happen during Drive-Thru Week. everywhere you look, you see Méqui. all you can do is get in your car, go to the nearest Drive-Thru and hope you don't miss any deals.","about":"","team":"Gabo Moraes, Luan Alves, Guzera, Rodrigo Porto e Paladino+Santa Transmedia","award":"","cover":"kaei0JczbsjqIH21sZIi2fR2mNg.gif","imgs":["kaei0JczbsjqIH21sZIi2fR2mNg.gif","HccN5YHpHDW2duYsgnv732SNNY.gif","smahaTRfHSQvlf0CfD3aLxsSmI.gif"],"films":["1089919500"]},{"slug":"powerup","title":"Power-Ups","client":"McDonald's","agency":"Galeria.ag","year":"2021","role":"Creative concept, Design, Art direction","overview":"every gamer needs their power-ups. McDonald's wanted to show the world that, whenever you need some boost in your game, they'll be there.","about":"in 2021, we brought McDonald's closer to the gaming community with the \"Méqui, your Player 2\" campaign, which was released along with an ad loaded with references and easter eggs that showed the best power-up for your gaming session is a McDonald's meal.","team":"Gabo Moraes, Luan Alves, Guzera e Rodrigo Porto","award":"","cover":"Gu9TXMtIUxZLilxYitaTCAEhJH4.gif","imgs":["Gu9TXMtIUxZLilxYitaTCAEhJH4.gif","ggT8y1EYa6qXnX2VgUV9O2gaPM.gif","hkHE8thpRm1AIRRLWJDHw4sqm6A.gif","PPZSHo906ojHxzovitCmzyD9NGE.gif","LHaatsc2h0mdqJggDaIg0Oij8U.gif"],"films":["1089917685"]},{"slug":"nerdstuff","title":"MTG Proxies","client":"Personal project","agency":"","year":"","role":"Card redesign","overview":"I've recently gotten into this game called Magic: The Gathering. For all you non-nerds out there, it's a trading card game, where you build your deck and spend a few hours arguing about rules with your friends.","about":"The thing about MTG that got me, though, was the art. The illustrations on the cards are amazing and there are a LOT of special editions with even cooler designs. So when i found out that people also ocasionally redesign some of their own cards, i had to try it myself. Using Midjourney and some other stuff, i recreated some cards to make them more my own.","team":"Gabo Moraes","award":"","cover":"Oidz85Yzc8pDCzPNvIkIhNBWaA.png","imgs":["Oidz85Yzc8pDCzPNvIkIhNBWaA.png","f3PcWApJkIZHYQisEK10rmK2dPA.jpg","FO3Dt6IcT8ZI71Viam7KV8vAMWg.jpg","11hrSzEIfrRZ3Sz4qNAZVnB9wY.jpg","GMGi3SkNY7HiKZtm3qI2R6BB4Nw.jpg","wQeBCG3uyXaYjT7N6HrkxdcwJ4.jpg"],"films":[]}];
 
+// ---------- about & awards (from gabomoraes.work/about) ----------
+const ABOUT = {
+  photo: "CD3qah1nILQ3UbvLiB9wYVbvaY.jpg",
+  hello: "Hey, I’m Gabriel Moraes, but everybody calls me Gabo",
+  text: [
+    "I was born in Curitiba, spent a three-year stint in Rio de Janeiro, but it was in Vitória that I really grew up.",
+    "During the pandemic, advertising brought me to São Paulo, where I live and work today.",
+    "By now, you might be thinking I’m a bit of a nomad. Maybe I am, and honestly, I kind of like it that way.",
+    "I’d rather say the world feels more like home to me than any one city, state, or country. Let’s just hope we don’t have to move to another planet anytime soon.",
+    "By the way, I’ve had the chance to work at amazing agencies like Galeria.AG, Euphoria, DM9 and today I’m an art director at Africa Creative.",
+    "That’s a little bit about me. Wanna chat? You can usually find me at a Magic: The Gathering table, or just reach out through the contacts below."
+  ],
+  links: [["Instagram", "https://www.instagram.com/moraesgabo"], ["WhatsApp", "https://wa.me/5511991368406"], ["LinkedIn", "https://www.linkedin.com/in/moraesgabo/"]]
+};
+const AWARDS = [
+  { show: "Brazilian Creative Club", items: [
+    { prize: "Bronze", cat: "Illustration", slug: "mclolla", year: "2024" },
+    { prize: "In-Book", cat: "Film/Art Direction", slug: "nonsense", year: "2024" },
+    { prize: "In-Book", cat: "Integrated", slug: "mequiverse", year: "2023" } ] },
+  { show: "Brazilian Design Biennial", items: [
+    { prize: "Featured", cat: "", slug: "mclolla", year: "2024" } ] }
+];
+// each job lists its own awards from the table above
+JOBS.forEach(j => { j.award = AWARDS.flatMap(g => g.items.filter(a => a.slug === j.slug).map(a => `${a.prize}${a.cat ? ", " + a.cat : ""} · ${g.show} ${a.year}`)).join("\n"); });
+
 // ---------- world ----------
+// S start · L shop · M mirror · C awards chest
 const MAP = [
 "################",
-"#S..#.....#...C#",
-"#.#.#.C##.#.#..#",
+"#S..#.....#....#",
+"#.#.#..##.#.#..#",
 "#.#...#.....#.##",
 "#.#####.###.#..#",
-"#C#.....#C#...C#",
+"#L#.....#M#....#",
 "#.#.###.#.#.##.#",
-"#...#C..#...#..#",
+"#...#...#...#..#",
 "###.#####.###.##",
-"#C..#...#.....C#",
+"#...#...#......#",
 "#.#.#.#.#.###..#",
-"#...C.#...#C...#",
+"#.....#...#C...#",
 "################"];
 const MW = MAP[0].length, MH = MAP.length;
 const wall = (x, y) => x < 0 || y < 0 || x >= MW || y >= MH || MAP[y][x] === "#";
 let start = { x: 1, y: 1 };
-const chestAt = new Map();
-MAP.forEach((r, y) => [...r].forEach((c, x) => { if (c === "S") start = { x, y }; }));
-// Chests get jobs in order of walking distance, so the nearest chest holds the first job.
-{
-  const dist = new Map([[start.y * MW + start.x, 0]]), q = [start], found = [];
-  while (q.length) {
-    const p = q.shift(), d = dist.get(p.y * MW + p.x);
-    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-      const x = p.x + dx, y = p.y + dy, k = y * MW + x;
-      if (wall(x, y) || dist.has(k)) continue;
-      dist.set(k, d + 1);
-      if (MAP[y][x] === "C") found.push({ x, y, d: d + 1 }); else q.push({ x, y });
-    }
-  }
-  found.sort((a, b) => a.d - b.d).forEach((c, i) => chestAt.set(c.y * MW + c.x, { x: c.x, y: c.y, job: i, open: false, t: 0 }));
-}
-const chests = [...chestAt.values()];
-const blocked = (x, y) => wall(x, y) || chestAt.has(y * MW + x);
+const entAt = new Map(), KIND = { L: "shop", M: "mirror", C: "chest" };
+MAP.forEach((r, y) => [...r].forEach((c, x) => {
+  if (c === "S") start = { x, y };
+  if (KIND[c]) entAt.set(y * MW + x, { x, y, kind: KIND[c], found: false });
+}));
+const ents = [...entAt.values()];
+const ent = kind => ents.find(e => e.kind === kind);
+const blocked = (x, y) => wall(x, y) || entAt.has(y * MW + x);
+
 
 // ---------- palette & textures ----------
 const HEX = ["#0e1d03", "#3a6a3c", "#7fbf88", "#c2f6c7", "#fb94f4", "#994690"];
@@ -215,38 +266,95 @@ const FLOOR = tex((x, y) => {
   return rnd() < .05 ? 1 : 2;
 });
 const CEIL = tex((x, y) => ((x & 15) === 0 || (y & 15) === 0) ? 1 : 0);
-// Chest sprites, 24x18; 255 = transparent
-function chestSprite(open) {
-  const w = 24, h = 18, s = new Uint8Array(w * h).fill(255);
-  const put = (x, y, c) => { if (x >= 0 && y >= 0 && x < w && y < h) s[y * w + x] = c; };
+// ---------- sprites: palette indices, 255 = transparent ----------
+function canvasSprite(w, h, draw) {
+  const d = new Uint8Array(w * h).fill(255);
+  const put = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = c; };
   const rect = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) put(x, y, c); };
-  if (!open) {
-    rect(1, 1, 22, 7, 0); rect(2, 0, 21, 0, 0);
-    rect(2, 1, 21, 6, 2); rect(3, 1, 20, 1, 3); rect(2, 6, 21, 6, 1);
-  } else {
-    rect(2, 0, 21, 5, 0); rect(3, 1, 20, 4, 1); rect(3, 4, 20, 5, 0);
-    for (const [x, y] of [[8,5],[11,4],[14,5],[12,6],[17,5],[6,6]]) { put(x, y, 3); put(x + 1, y, 3); put(x, y - 1, 2); }
-    rect(1, 6, 22, 7, 0);
-  }
-  rect(0, 7, 23, 17, 0);
-  rect(1, 8, 22, 16, 2);
-  for (let x = 1; x <= 22; x++) { put(x, 8, 3); put(x, 12, 1); put(x, 16, 1); }
-  rect(4, 7, 5, 17, 0); rect(18, 7, 19, 17, 0);
-  rect(4, 8, 4, 16, 3); rect(18, 8, 18, 16, 3);
-  if (!open) { rect(4, 1, 5, 7, 0); rect(18, 1, 19, 7, 0); rect(4, 1, 4, 6, 3); rect(18, 1, 18, 6, 3); }
-  rect(10, 7, 13, 11, 0); rect(11, 8, 12, 10, 3); put(11, 9, 0); put(12, 9, 0);
-  return s;
+  draw(put, rect);
+  return { w, h, d };
 }
-// chests in the logo pink: wood 2 -> pink, shadow 1 -> dark pink, mint bands stay
-const SPR = [chestSprite(false), chestSprite(true)].map(s => s.map(v => v === 2 ? 4 : v === 1 ? 5 : v));
+// Awards chest in the logo pink, 24x18
+function chestSprite(open) {
+  return canvasSprite(24, 18, (put, rect) => {
+    if (!open) {
+      rect(1, 1, 22, 7, 0); rect(2, 0, 21, 0, 0);
+      rect(2, 1, 21, 6, 4); rect(3, 1, 20, 1, 3); rect(2, 6, 21, 6, 5);
+    } else {
+      rect(2, 0, 21, 5, 0); rect(3, 1, 20, 4, 5); rect(3, 4, 20, 5, 0);
+      for (const [x, y] of [[8,5],[11,4],[14,5],[12,6],[17,5],[6,6]]) { put(x, y, 3); put(x + 1, y, 3); put(x, y - 1, 4); }
+      rect(1, 6, 22, 7, 0);
+    }
+    rect(0, 7, 23, 17, 0); rect(1, 8, 22, 16, 4);
+    for (let x = 1; x <= 22; x++) { put(x, 8, 3); put(x, 12, 5); put(x, 16, 5); }
+    rect(4, 7, 5, 17, 0); rect(18, 7, 19, 17, 0); rect(4, 8, 4, 16, 3); rect(18, 8, 18, 16, 3);
+    if (!open) { rect(4, 1, 5, 7, 0); rect(18, 1, 19, 7, 0); rect(4, 1, 4, 6, 3); rect(18, 1, 18, 6, 3); }
+    rect(10, 7, 13, 11, 0); rect(11, 8, 12, 10, 3); put(11, 9, 0); put(12, 9, 0);
+  });
+}
+// Market stall with a hooded shopkeeper, 32x30
+const SHOP = canvasSprite(32, 30, (put, rect) => {
+  rect(3, 6, 28, 21, 0);                                   // dark back of the stall
+  rect(2, 6, 3, 29, 0); rect(28, 6, 29, 29, 0);            // posts
+  rect(2, 7, 2, 29, 1); rect(28, 7, 28, 29, 1);
+  // shopkeeper: hood, glowing eyes, shoulders
+  rect(13, 9, 18, 9, 1); rect(12, 10, 19, 15, 1); rect(11, 14, 20, 20, 1);
+  rect(13, 11, 18, 14, 0); put(14, 12, 4); put(17, 12, 4);
+  rect(12, 10, 12, 13, 2); rect(11, 15, 11, 20, 2);
+  // awning: pink and mint stripes with a scalloped edge
+  rect(0, 0, 31, 0, 0);
+  for (let x = 0; x < 32; x++) {
+    const c = (x >> 2) & 1 ? 3 : 4;
+    rect(x, 1, x, 5, c);
+    if (((x >> 2) & 1) === 0) rect(x, 6, x, 7, c);
+    put(x, 5, c === 4 ? 5 : 2);
+  }
+  rect(0, 1, 0, 6, 0); rect(31, 1, 31, 6, 0);
+  // goods on the counter: potions, a scroll, a box
+  rect(6, 17, 8, 20, 0); rect(7, 18, 7, 20, 4); put(7, 16, 3);
+  rect(22, 17, 24, 20, 0); rect(23, 18, 23, 20, 3); put(23, 16, 4);
+  rect(9, 18, 12, 20, 3); put(9, 18, 2); put(12, 20, 2);
+  rect(19, 18, 21, 20, 5); put(19, 18, 4);
+  // counter
+  rect(1, 21, 30, 29, 0); rect(2, 22, 29, 28, 2); rect(2, 22, 29, 22, 3);
+  for (let x = 4; x < 29; x += 6) rect(x, 23, x, 28, 1);
+  rect(11, 24, 20, 27, 0); rect(12, 25, 19, 26, 4);        // sign plate
+  put(13, 25, 3); put(15, 25, 3); put(17, 25, 3);
+});
+// Standing mirror: pink oval frame, mint glass, your silhouette, 20x34
+const MIRROR = canvasSprite(20, 34, (put, rect) => {
+  const cx = 9.5, cy = 14.5;
+  for (let y = 0; y < 30; y++) for (let x = 0; x < 20; x++) {
+    const o = ((x - cx) / 9.6) ** 2 + ((y - cy) / 14.6) ** 2, i = ((x - cx) / 6.6) ** 2 + ((y - cy) / 11.6) ** 2;
+    if (o > 1) continue;
+    if (o > .86) { put(x, y, 0); continue; }
+    if (i > 1) { put(x, y, x < cx && y < cy ? 4 : 5); continue; }
+    if (i > .86) { put(x, y, 0); continue; }
+    put(x, y, (x + y) % 9 === 0 || (x + y) % 9 === 1 ? 3 : 2);
+  }
+  // reflection: head and shoulders
+  for (let y = 9; y < 26; y++) for (let x = 4; x < 16; x++) {
+    const head = ((x - cx) / 2.6) ** 2 + ((y - 12.5) / 3) ** 2 <= 1;
+    const body = y >= 16 && ((x - cx) / 5.2) ** 2 + ((y - 24) / 8) ** 2 <= 1 && ((x - cx) / 6.6) ** 2 + ((y - cy) / 11.6) ** 2 <= .86;
+    if (head || body) put(x, y, 1);
+  }
+  rect(4, 29, 15, 30, 0); rect(6, 31, 7, 33, 0); rect(12, 31, 13, 33, 0); rect(5, 29, 14, 29, 5);
+});
+const SPRITES = {
+  shop: { s: () => SHOP, w: .96 },
+  mirror: { s: () => MIRROR, w: .5 },
+  chest: { s: e => e.found ? CHEST[1] : CHEST[0], w: .66 }
+};
+const CHEST = [chestSprite(false), chestSprite(true)];
 
 // ---------- state ----------
 const DIRS = [[0,-1],[1,0],[0,1],[-1,0]], DNAME = ["North","East","South","West"];
-const S = { x: start.x, y: start.y, d: 2, opened: [] };
+const S = { x: start.x, y: start.y, d: 2 };
 const cam = { x: S.x, y: S.y, a: Math.PI / 2, bob: 0, shake: 0 };
 const seen = new Set();
 let anim = null, queue = null, started = false, panelOpen = false;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 
 // ---------- render ----------
 const cv = document.getElementById("view"), ctx = cv.getContext("2d");
@@ -291,22 +399,22 @@ function render(now) {
       buf[y * W + x] = PAL[shadeIdx(WALL[ty * 32 + tx], pd, x, y, side ? .35 : 0)];
     }
   }
-  // chest sprites, far to near
+  // sprites (shop, mirror, chest), far to near
   const inv = 1 / (plx * dy - dx * ply);
-  const vis = chests.map(c => {
-    const sx = c.x + .5 - px, sy = c.y + .5 - py;
-    return { c, tx: inv * (dy * sx - dx * sy), ty: inv * (-ply * sx + plx * sy) };
+  const vis = ents.map(e => {
+    const sx = e.x + .5 - px, sy = e.y + .5 - py;
+    return { e, tx: inv * (dy * sx - dx * sy), ty: inv * (-ply * sx + plx * sy) };
   }).filter(v => v.ty > .3).sort((a, b) => b.ty - a.ty);
   for (const v of vis) {
-    const unit = K / v.ty, sw = .66 * unit, sh = sw * 18 / 24, scx = W / 2 * (1 + v.tx / v.ty);
+    const def = SPRITES[v.e.kind], spr = def.s(v.e);
+    const unit = K / v.ty, sw = def.w * unit, sh = sw * spr.h / spr.w, scx = W / 2 * (1 + v.tx / v.ty);
     const bottom = hz + eye * unit, left = scx - sw / 2, top = bottom - sh;
-    const spr = SPR[v.c.open ? 1 : 0];
-    const glow = v.c.open ? 0 : (Math.sin(now / 260) > .6 ? -1 : 0);
+    const glow = v.e.found ? 0 : (Math.sin(now / 260) > .6 ? -1 : 0);
     for (let x = Math.max(0, Math.floor(left)); x < Math.min(W, Math.ceil(left + sw)); x++) {
       if (v.ty >= zbuf[x]) continue;
-      const u = Math.min(23, ((x + .5 - left) / sw * 24) | 0);
+      const u = Math.min(spr.w - 1, ((x + .5 - left) / sw * spr.w) | 0);
       for (let y = Math.max(0, Math.floor(top)); y < Math.min(H, Math.ceil(bottom)); y++) {
-        const t = spr[Math.min(17, ((y + .5 - top) / sh * 18) | 0) * 24 + u];
+        const t = spr.d[Math.min(spr.h - 1, ((y + .5 - top) / sh * spr.h) | 0) * spr.w + u];
         if (t === 255) continue;
         buf[y * W + x] = PAL[shadeIdx(t, v.ty, x, y, glow * .6)];
       }
@@ -326,15 +434,16 @@ function drawMap(now) {
     mctx.fillStyle = wall(x, y) ? HEX[1] : HEX[2];
     mctx.fillRect(x * CS, y * CS, CS, CS);
   }
-  for (const c of chests) {
-    if (!seen.has(c.y * MW + c.x)) continue;
-    mctx.fillStyle = c.open ? HEX[5] : (Math.sin(now / 200) > 0 ? HEX[4] : HEX[0]);
-    mctx.fillRect(c.x * CS + 1, c.y * CS + 1, 3, 3);
+  for (const e of ents) {
+    if (!seen.has(e.y * MW + e.x)) continue;
+    mctx.fillStyle = e.found ? HEX[5] : (Math.sin(now / 200) > 0 ? HEX[4] : HEX[0]);
+    mctx.fillRect(e.x * CS + 1, e.y * CS + 1, 3, 3);
   }
   const x = S.x * CS, y = S.y * CS; mctx.fillStyle = HEX[3];
   const tri = [[[2,0],[0,4],[4,4]],[[4,2],[0,0],[0,4]],[[2,4],[0,0],[4,0]],[[0,2],[4,0],[4,4]]][S.d];
   mctx.beginPath(); tri.forEach(([a, b], i) => mctx[i ? "lineTo" : "moveTo"](x + a + .5, y + b + .5)); mctx.closePath(); mctx.fill();
 }
+
 
 // ---------- sound (short square blips) ----------
 let ac = null;
@@ -352,7 +461,7 @@ function beep(f, d = .06, type = "square", vol = .04) {
 const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 function act(k) {
   if (!started) { begin(); return; }
-  if (panelOpen) { if (k === "b") closePanel(); return; }
+  if (panelOpen) { if (k === "b") back(); return; }
   if (anim) { queue = k; return; }
   if (k === "tl" || k === "tr") {
     const to = (S.d + (k === "tr" ? 1 : 3)) % 4, a0 = cam.a, a1 = a0 + (k === "tr" ? 1 : -1) * Math.PI / 2;
@@ -368,19 +477,17 @@ function act(k) {
   beep(rel === 0 ? 220 : 180, .03, "square", .02);
   anim = { t0: performance.now(), dur: reduced ? 1 : 200, step: t => { const e = ease(t); cam.x = x0 + (nx - x0) * e; cam.y = y0 + (ny - y0) * e; cam.bob = Math.sin(t * Math.PI) * -.025; } };
 }
-function facingChest() { const [ddx, ddy] = DIRS[S.d]; return chestAt.get((S.y + ddy) * MW + S.x + ddx); }
+function facing() { const [ddx, ddy] = DIRS[S.d]; return entAt.get((S.y + ddy) * MW + S.x + ddx); }
+const jingle = notes => notes.forEach((f, i) => setTimeout(() => beep(f, .09, "square", .035), i * 70));
 function interact() {
-  const c = facingChest();
-  if (!c) { say("Nothing here but cold stone."); return; }
-  const job = JOBS[c.job];
-  if (!c.open) {
-    c.open = true; S.opened.push(c.job);
-    [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .09, "square", .035), i * 70));
-    say(`You found ${job.title}!`);
-    updateHud();
-    setTimeout(() => openJob(c.job), reduced ? 0 : 650);
-  } else openJob(c.job);
+  const e = facing();
+  if (!e) { say("Nothing here but cold stone."); return; }
+  const first = !e.found; e.found = true; updateHud();
+  if (e.kind === "shop") { if (first) { jingle([659, 784, 988]); say("Welcome, traveler! Everything's on display."); } go(openShop, first ? 500 : 0); }
+  if (e.kind === "mirror") { if (first) { jingle([784, 659, 523, 784]); say("You look into the mirror..."); } go(openAbout, first ? 700 : 0); }
+  if (e.kind === "chest") { if (first) { jingle([523, 659, 784, 1047]); say("The chest creaks open. Trophies!"); } go(openAwards, first ? 700 : 0); }
 }
+const go = (fn, wait) => setTimeout(() => { stack.length = 0; fn(); }, reduced ? 0 : wait);
 
 // ---------- HUD ----------
 const $ = id => document.getElementById(id);
@@ -394,54 +501,69 @@ function say(t) {
   msg.textContent = t; msg.hidden = false;
   msgTimer = setTimeout(() => { msg.hidden = true; }, 3200);
 }
+const LABEL = { shop: "Shop", mirror: "Mirror", chest: "Chest" };
+const ACTION = { shop: "enter the shop", mirror: "look in the mirror", chest: "open the chest" };
 function updateHud() {
   $("face").textContent = DNAME[S.d];
-  $("count").textContent = `${S.opened.length}/${JOBS.length}`;
-  $("loot").innerHTML = JOBS.map((_, i) => `<i class="${S.opened.includes(i) ? "on" : ""}"></i>`).join("");
-  const c = started && !panelOpen && !anim && facingChest();
-  prompt.hidden = !c;
-  if (c) prompt.textContent = `${BTN} · ${c.open ? JOBS[c.job].title : "open chest"}`;
+  $("count").textContent = `${ents.filter(e => e.found).length}/${ents.length}`;
+  $("loot").innerHTML = ["shop", "mirror", "chest"].map(k => `<span class="${ent(k).found ? "on" : ""}">${LABEL[k]}</span>`).join("");
+  const e = started && !panelOpen && !anim && facing();
+  prompt.hidden = !e;
+  if (e) prompt.textContent = `${BTN} · ${e.kind === "chest" && e.found ? "see the awards" : ACTION[e.kind]}`;
 }
 function begin() {
   started = true; $("title").hidden = true;
-  say("A chest waits at the end of this hall.");
+  say("Something glows at the end of this hall.");
   updateHud(); beep(392, .08); setTimeout(() => beep(523, .1), 90);
 }
 $("title").addEventListener("click", begin);
 
-// ---------- job window ----------
+// ---------- windows ----------
 const FR = "https://framerusercontent.com/images/";
 const pic = (f, n = 1024) => `${FR}${f}?scale-down-to=${n}`;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let mediaOK = false;
 { const probe = new Image(); probe.onload = () => { mediaOK = true; }; probe.src = pic(JOBS[0].cover, 512); }
 const win = $("win"), sheet = $("sheet");
-let lastFocus = null;
-function showWin(html) {
+const stack = [];          // views to return to with B
+let current = null, lastFocus = null;
+function show(view, html, focusSel) {
+  if (current && current !== view) stack.push(current);
+  current = view;
+  if (!panelOpen) lastFocus = document.activeElement;
   sheet.innerHTML = html; win.hidden = false; panelOpen = true; updateHud();
-  lastFocus = document.activeElement;
-  sheet.scrollTop = 0; (sheet.querySelector("[data-close]") || sheet).focus({ preventScroll: true });
-  sheet.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closePanel));
+  sheet.scrollTop = 0;
+  (sheet.querySelector(focusSel || "[data-close]") || sheet).focus({ preventScroll: true });
+  sheet.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", back));
+}
+function back() {
+  const prev = stack.pop();
+  if (prev) { current = null; prev(); return; }
+  closePanel();
 }
 function closePanel() {
-  win.hidden = true; panelOpen = false; sheet.innerHTML = "";
+  win.hidden = true; panelOpen = false; sheet.innerHTML = ""; current = null; stack.length = 0;
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   updateHud(); if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
 }
 win.addEventListener("click", e => { if (e.target === win) closePanel(); });
+const setHash = h => { if (location.hash !== "#" + h) history.replaceState(null, "", "#" + h); };
+const bar = (left, to) => `<div class="bar"><span>${left}</span><button type="button" data-close>B · back<span class="lg"> to the ${to}</span></button></div>`;
+
 function media(j) {
   if (!mediaOK) return `<div class="ph off"><b>${esc(j.title)}</b><span>Photos and films load on the live site</span></div>`;
   const film = j.films[0] ? `<div class="ph first"><iframe src="https://player.vimeo.com/video/${esc(j.films[0])}?dnt=1&title=0&byline=0&portrait=0" title="${esc(j.title)} film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
   const pics = j.imgs.filter(f => f !== j.cover || !film).slice(0, film ? 3 : 4);
-  return `<div class="media">${film}${pics.map((f, i) => `<div class="ph${!film && i === 0 ? " first" : ""}"><img alt="" loading="lazy" src="${pic(f, !film && i === 0 ? 2048 : 1024)}"></div>`).join("")}</div>
-    <p class="hint">Hover a picture to see it in colour.</p>`;
+  return `<div class="media">${film}${pics.map((f, i) => `<div class="ph${!film && i === 0 ? " first" : ""}"><img alt="" loading="lazy" src="${pic(f, !film && i === 0 ? 2048 : 1024)}"></div>`).join("")}</div>`;
 }
 function openJob(i) {
-  const j = JOBS[i], got = S.opened.includes(i);
-  if (location.hash !== "#" + j.slug) history.replaceState(null, "", "#" + j.slug);
+  const j = JOBS[i];
+  const view = () => openJob(i); view.place = "project";
+  setHash(j.slug);
   const films = j.films.map((v, n) => `<a href="https://vimeo.com/${esc(v)}" target="_blank" rel="noopener">▶ Watch film${j.films.length > 1 ? " " + (n + 1) : ""}</a>`).join("");
-  showWin(`
-    <div class="bar"><span>${got ? `Chest ${S.opened.indexOf(i) + 1} of ${JOBS.length}` : "From the inventory"}</span><button type="button" data-close>B · back<span class="lg"> to the dungeon</span></button></div>
+  const from = current && current.place ? current.place : "dungeon";
+  show(view, `
+    ${bar(`Project ${i + 1} of ${JOBS.length}`, from)}
     <h2 id="sheetTitle">${esc(j.title)}</h2>
     <div class="who">${esc(j.client)}${j.agency ? ` @ ${esc(j.agency)}` : ""}${j.year ? ` · ${esc(j.year)}` : ""}</div>
     <div class="grid">
@@ -449,22 +571,76 @@ function openJob(i) {
       <div class="meta">
         <div><h3>Role</h3><p>${esc(j.role)}</p></div>
         ${j.team ? `<div><h3>Team</h3><p>${esc(j.team)}</p></div>` : ""}
-        ${j.award ? `<div><h3>Awards</h3><p>${esc(j.award)}</p></div>` : ""}
+        ${j.award ? `<div><h3>Awards</h3>${j.award.split("\n").map(a => `<p>${esc(a)}</p>`).join("")}</div>` : ""}
       </div>
     </div>
     ${media(j)}
-    <div class="acts">${films}<a class="alt" href="https://gabomoraes.work/work/${esc(j.slug)}" target="_blank" rel="noopener">Full case ↗</a><button type="button" class="alt" data-list>All works</button></div>`);
-  sheet.querySelector("[data-list]").addEventListener("click", openList);
+    <div class="acts">${films}<a class="alt" href="https://gabomoraes.work/work/${esc(j.slug)}" target="_blank" rel="noopener">Full case ↗</a><button type="button" class="alt" data-next>Next project →</button></div>`);
+  sheet.querySelector("[data-next]").addEventListener("click", () => { current = stack.pop() || null; openJob((i + 1) % JOBS.length); });
 }
-function openList() {
-  showWin(`
-    <div class="bar"><span>Inventory · ${S.opened.length} of ${JOBS.length} found</span><button type="button" data-close>B · back<span class="lg"> to the dungeon</span></button></div>
-    <h2 id="sheetTitle">All works</h2>
-    <p class="who">Short on time? Every project is here, no torch needed.</p>
-    <ul class="list">${JOBS.map((j, i) => `<li><button type="button" data-i="${i}" class="${S.opened.includes(i) ? "got" : ""}"><span>${esc(j.title)}</span><small>${esc(j.client)}${j.year ? " · " + esc(j.year) : ""}</small></button></li>`).join("")}</ul>`);
+
+// The shop: every job on the shelf, the hovered one shown on the right
+let shopSel = 0;
+function preview(i) {
+  shopSel = i;
+  const j = JOBS[i], p = sheet.querySelector(".preview");
+  if (!p) return;
+  sheet.querySelectorAll(".shelf button").forEach((b, n) => b.classList.toggle("sel", n === i));
+  p.innerHTML = `${mediaOK ? `<div class="ph"><img alt="${esc(j.title)}" src="${pic(j.cover, 1024)}"></div>` : `<div class="ph off"><b>${esc(j.title)}</b><span>Picture loads on the live site</span></div>`}
+    <p class="cap"><b>${esc(j.title)}</b><span>${esc(j.client)}${j.year ? " · " + esc(j.year) : ""}</span><span>${esc(j.role)}</span></p>`;
+}
+function openShop() {
+  const view = () => openShop(); view.place = "shop";
+  setHash("shop");
+  show(view, `
+    ${bar("The shop · everything's on display", "dungeon")}
+    <h2 id="sheetTitle">Works for sale</h2>
+    <p class="who">Pick one to take a closer look. Payment in attention only.</p>
+    <div class="shop">
+      <ul class="shelf">${JOBS.map((j, i) => `<li><button type="button" data-i="${i}"><span>${esc(j.title)}</span><small>${esc(j.client)}${j.year ? " · " + esc(j.year) : ""}</small></button></li>`).join("")}</ul>
+      <div class="preview" aria-live="polite"></div>
+    </div>`, `.shelf [data-i="${shopSel}"]`);
+  const btns = [...sheet.querySelectorAll(".shelf button")];
+  btns.forEach((b, i) => {
+    ["mouseenter", "focus"].forEach(t => b.addEventListener(t, () => preview(i)));
+    b.addEventListener("click", () => openJob(i));
+    b.addEventListener("keydown", e => {
+      const n = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (n) { e.preventDefault(); btns[(i + n + btns.length) % btns.length].focus(); }
+    });
+  });
+  preview(shopSel);
+}
+function openAbout() {
+  const view = () => openAbout(); view.place = "mirror";
+  setHash("about");
+  show(view, `
+    ${bar("The mirror · about", "dungeon")}
+    <div class="about">
+      <div class="frame">${mediaOK ? `<img alt="Gabo Moraes" src="${pic(ABOUT.photo, 1024)}">` : `<span>G</span>`}</div>
+      <div>
+        <h2 id="sheetTitle">${esc(ABOUT.hello)}</h2>
+        ${ABOUT.text.map(t => `<p>${esc(t)}</p>`).join("")}
+        <div class="acts">${ABOUT.links.map(([n, u], i) => `<a class="${i ? "alt" : ""}" href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>
+      </div>
+    </div>`);
+}
+function openAwards() {
+  const view = () => openAwards(); view.place = "chest";
+  setHash("awards");
+  const n = AWARDS.reduce((s, g) => s + g.items.length, 0);
+  show(view, `
+    ${bar(`The chest · ${n} trophies`, "dungeon")}
+    <h2 id="sheetTitle">Awards</h2>
+    ${AWARDS.map(g => `<h3 class="show">${esc(g.show)}</h3><ul class="awards">${g.items.map(a => {
+      const i = JOBS.findIndex(j => j.slug === a.slug);
+      return `<li><button type="button" data-i="${i}"><i aria-hidden="true"></i><span><b>${esc(a.prize)}</b>${a.cat ? ` · ${esc(a.cat)}` : ""}</span><small>${esc(JOBS[i].title)} · ${esc(a.year)}</small></button></li>`;
+    }).join("")}</ul>`).join("")}`);
   sheet.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => openJob(+b.dataset.i)));
 }
-$("worksBtn").addEventListener("click", () => { if (!started) begin(); openList(); });
+const ROUTES = { shop: openShop, about: openAbout, awards: openAwards };
+$("worksBtn").addEventListener("click", () => { if (!started) begin(); stack.length = 0; current = null; openShop(); });
+$("aboutBtn").addEventListener("click", () => { if (!started) begin(); stack.length = 0; current = null; openAbout(); });
 
 // ---------- input ----------
 const KEYS = { ArrowUp: "fw", w: "fw", W: "fw", ArrowDown: "bk", s: "bk", S: "bk", ArrowLeft: "tl", q: "tl", Q: "tl", ArrowRight: "tr", e: "tr", E: "tr", a: "sl", A: "sl", d: "sr", D: "sr", " ": "a", Enter: "a", z: "a", Z: "a", Escape: "b", x: "b", X: "b", Backspace: "b" };
@@ -481,7 +657,7 @@ document.querySelectorAll(".pad [data-k]").forEach(b => {
   b.addEventListener("pointerdown", go); ["pointerup","pointerleave","pointercancel"].forEach(t => b.addEventListener(t, stop));
   b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); act(b.dataset.k); } });
 });
-// swipe on the screen: left/right turn, up walks
+// swipe on the screen: left/right turn, up walks, tap acts
 {
   let sx = 0, sy = 0;
   const sc = $("screen");
@@ -512,16 +688,17 @@ function frame(now) {
 function boot(data) {
   if (data && Number.isInteger(data.x) && !blocked(data.x, data.y)) {
     S.x = data.x; S.y = data.y; S.d = data.d & 3;
-    (data.opened || []).forEach(i => { const c = chests.find(c => c.job === i); if (c) { c.open = true; S.opened.push(i); } });
+    (data.found || []).forEach(k => { const e = ent(k); if (e) e.found = true; });
     cam.x = S.x; cam.y = S.y; cam.a = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][S.d];
     if (data.started) begin();
   }
   updateHud();
   const h = location.hash.slice(1), ji = JOBS.findIndex(j => j.slug === h);
-  if (ji >= 0) { if (!started) begin(); openJob(ji); }
+  if (ji >= 0 || ROUTES[h]) { if (!started) begin(); ji >= 0 ? openJob(ji) : ROUTES[h](); }
   requestAnimationFrame(frame);
 }
-window.claude?.hot?.snapshot?.(() => ({ x: S.x, y: S.y, d: S.d, opened: S.opened.slice(), started }));
+window.claude?.hot?.snapshot?.(() => ({ x: S.x, y: S.y, d: S.d, found: ents.filter(e => e.found).map(e => e.kind), started }));
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
+
 </script>
