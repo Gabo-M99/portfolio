@@ -495,15 +495,15 @@ function say(t) {
   msg.textContent = t; msg.hidden = false;
   msgTimer = setTimeout(() => { msg.hidden = true; }, 3200);
 }
-const LABEL = { shop: "Shop", mirror: "Mirror", chest: "Chest" };
-const ACTION = { shop: "enter the shop", mirror: "look in the mirror", chest: "open the chest" };
+const LABEL = { shop: "Works", mirror: "About", chest: "Awards" };
+const ACTION = { shop: "Works", mirror: "About", chest: "Awards" };
 function updateHud() {
   $("face").textContent = DNAME[S.d];
   $("count").textContent = `${ents.filter(e => e.found).length}/${ents.length}`;
   $("loot").innerHTML = ["shop", "mirror", "chest"].map(k => `<span class="${ent(k).found ? "on" : ""}">${LABEL[k]}</span>`).join("");
   const e = started && !panelOpen && !anim && facing();
   prompt.hidden = !e;
-  if (e) prompt.textContent = `${BTN} · ${e.kind === "chest" && e.found ? "see the awards" : ACTION[e.kind]}`;
+  if (e) prompt.textContent = `${BTN} · ${ACTION[e.kind]}`;
 }
 function begin() {
   started = true; $("title").hidden = true;
@@ -542,7 +542,7 @@ function closePanel() {
 }
 win.addEventListener("click", e => { if (e.target === win) closePanel(); });
 const setHash = h => { if (location.hash !== "#" + h) history.replaceState(null, "", "#" + h); };
-const bar = (left, to) => `<div class="bar"><span>${left}</span><button type="button" data-close>B · back<span class="lg"> to the ${to}</span></button></div>`;
+const bar = (left, to) => `<div class="bar"><span>${left}</span><button type="button" data-close>B · back<span class="lg"> to ${to === "dungeon" ? "the dungeon" : to[0].toUpperCase() + to.slice(1)}</span></button></div>`;
 
 function media(j) {
   if (!mediaOK) return `<div class="ph off"><b>${esc(j.title)}</b><span>Photos and films load on the live site</span></div>`;
@@ -584,10 +584,10 @@ function preview(i) {
     <p class="cap"><b>${esc(j.title)}</b><span>${esc(j.client)}${j.year ? " · " + esc(j.year) : ""}</span><span>${esc(j.role)}</span></p>`;
 }
 function openShop() {
-  const view = () => openShop(); view.place = "shop";
+  const view = () => openShop(); view.place = "works";
   setHash("shop");
   show(view, `
-    ${bar("The shop · everything's on display", "dungeon")}
+    ${bar("Works", "dungeon")}
     <h2 id="sheetTitle">Works for sale</h2>
     <p class="who">Pick one to take a closer look. Payment in attention only.</p>
     <div class="shop">
@@ -606,10 +606,10 @@ function openShop() {
   preview(shopSel);
 }
 function openAbout() {
-  const view = () => openAbout(); view.place = "mirror";
+  const view = () => openAbout(); view.place = "about";
   setHash("about");
   show(view, `
-    ${bar("The mirror · about", "dungeon")}
+    ${bar("About", "dungeon")}
     <div class="about">
       <div class="frame">${mediaOK ? `<img alt="Gabo Moraes" src="${pic(ABOUT.photo, 1024)}">` : `<span>G</span>`}</div>
       <div>
@@ -620,11 +620,11 @@ function openAbout() {
     </div>`);
 }
 function openAwards() {
-  const view = () => openAwards(); view.place = "chest";
+  const view = () => openAwards(); view.place = "awards";
   setHash("awards");
   const n = AWARDS.reduce((s, g) => s + g.items.length, 0);
   show(view, `
-    ${bar(`The chest · ${n} trophies`, "dungeon")}
+    ${bar(`Awards · ${n}`, "dungeon")}
     <h2 id="sheetTitle">Awards</h2>
     ${AWARDS.map(g => `<h3 class="show">${esc(g.show)}</h3><ul class="awards">${g.items.map(a => {
       const i = JOBS.findIndex(j => j.slug === a.slug);
