@@ -163,7 +163,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:
 
     <section class="hud">
       <div class="stat">
-        <div class="row"><span><span class="k">Facing</span> <b id="face">South</b></span><span><span class="k">Found</span> <b id="count">0/3</b></span></div>
+        <div class="row"><span><span class="k">Facing</span> <b id="face">North</b></span><span><span class="k">Found</span> <b id="count">0/3</b></span></div>
         <div class="loot" id="loot"></div>
         <div class="keys">↑↓ or W S walk · ← → or Q E turn · A D step aside · Space open · Esc close</div>
       </div>
@@ -218,19 +218,12 @@ JOBS.forEach(j => { j.award = AWARDS.flatMap(g => g.items.filter(a => a.slug ===
 // ---------- world ----------
 // S start · L shop · M mirror · C awards chest
 const MAP = [
-"################",
-"#S..#.....#....#",
-"#.#.#..##.#.#..#",
-"#.#...#.....#.##",
-"#.#####.###.#..#",
-"#L#.....#M#....#",
-"#.#.###.#.#.##.#",
-"#...#...#...#..#",
-"###.#####.###.##",
-"#...#...#......#",
-"#.#.#.#.#.###..#",
-"#.....#...#C...#",
-"################"];
+"#########",
+"####L####",
+"####.####",
+"#M.....C#",
+"####S####",
+"#########"];
 const MW = MAP[0].length, MH = MAP.length;
 const wall = (x, y) => x < 0 || y < 0 || x >= MW || y >= MH || MAP[y][x] === "#";
 let start = { x: 1, y: 1 };
@@ -349,8 +342,8 @@ const CHEST = [chestSprite(false), chestSprite(true)];
 
 // ---------- state ----------
 const DIRS = [[0,-1],[1,0],[0,1],[-1,0]], DNAME = ["North","East","South","West"];
-const S = { x: start.x, y: start.y, d: 2 };
-const cam = { x: S.x, y: S.y, a: Math.PI / 2, bob: 0, shake: 0 };
+const S = { x: start.x, y: start.y, d: 0 };
+const cam = { x: S.x, y: S.y, a: -Math.PI / 2, bob: 0, shake: 0 };
 const seen = new Set();
 let anim = null, queue = null, started = false, panelOpen = false;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -416,7 +409,7 @@ function render(now) {
       for (let y = Math.max(0, Math.floor(top)); y < Math.min(H, Math.ceil(bottom)); y++) {
         const t = spr.d[Math.min(spr.h - 1, ((y + .5 - top) / sh * spr.h) | 0) * spr.w + u];
         if (t === 255) continue;
-        buf[y * W + x] = PAL[shadeIdx(t, v.ty, x, y, glow * .6)];
+        buf[y * W + x] = PAL[shadeIdx(t, v.ty * .55, x, y, glow * .6)];  // landmarks stay bright in the fog
       }
     }
   }
@@ -427,6 +420,7 @@ function render(now) {
 
 // ---------- minimap ----------
 const mc = document.getElementById("map"), mctx = mc.getContext("2d"), CS = 5;
+mc.width = MW * CS; mc.height = MH * CS;
 function drawMap(now) {
   mctx.fillStyle = HEX[0]; mctx.fillRect(0, 0, mc.width, mc.height);
   for (const k of seen) {
@@ -513,7 +507,7 @@ function updateHud() {
 }
 function begin() {
   started = true; $("title").hidden = true;
-  say("Something glows at the end of this hall.");
+  say("The shop is straight ahead. Something else waits left and right.");
   updateHud(); beep(392, .08); setTimeout(() => beep(523, .1), 90);
 }
 $("title").addEventListener("click", begin);
